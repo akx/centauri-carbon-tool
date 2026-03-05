@@ -1,0 +1,38 @@
+[project]
+name = "cc-tool"
+version = "0.1.0"
+license = "MIT"
+description = "Control your Elegoo Centauri Carbon 3D printer"
+readme = "README.md"
+authors = [
+    { name = "Aarni Koskela", email = "akx@iki.fi" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.3.1",
+    "httpx>=0.28",
+    "pydantic>=2",
+    "rich>=13",
+    "websockets>=15.0",
+]
+
+[project.scripts]
+cc-tool = "cc_tool.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.4",
+    "ty>=0.0.20",
+]
+
+[tool.ruff.lint]
+extend-select = [
+    "COM812",
+    "I",
+    "UP",
+    "F",
+]

@@ -1,0 +1,12 @@
+*.egg-info
+*.gcode
+*.har
+*.py[oc]
+*.zst
+.venv
+/attic
+__pycache__/
+build/
+dist/
+websocket-log*.txt
+wheels/
