@@ -17,6 +17,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+thumbnails = [
+    "pillow>=10",
+]
 tui = [
     "textual>=3",
 ]

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import click
 
-from cc_tool.cli import file_commands, task_commands, tui
+from cc_tool.cli import file_commands, task_commands
 from cc_tool.cli.common import Context
 
 
@@ -28,6 +28,13 @@ main.add_command(file_commands.delete_files)
 main.add_command(file_commands.download_files)
 main.add_command(file_commands.list_files)
 main.add_command(task_commands.list_history)
+
+try:
+    from cc_tool.cli import thumbnail_commands
+
+    main.add_command(thumbnail_commands.extract_thumbnails_cmd)
+except ImportError:
+    pass
 
 try:
     from cc_tool.cli import tui
